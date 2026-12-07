@@ -1,0 +1,59 @@
+spring:
+  application:
+    name: atenciones-medicas-api
+  profiles:
+    default: dev
+  jackson:
+    default-property-inclusion: non_null
+  jpa:
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+        default_batch_fetch_size: 25
+  mvc:
+    problemdetails:
+      enabled: true
+  sql:
+    init:
+      mode: never
+
+server:
+  port: 8080
+  error:
+    include-message: never
+    include-stacktrace: never
+
+app:
+  jwt:
+    # Clave de demostracion academica. En produccion debe venir de una variable de entorno.
+    secret: ${JWT_SECRET:BZIdHtg8/bLfMKe8N+tdU6E27HJGazLGqkndrE+meAn4fNGbfuO/OHEekNrzKGm1KtaU6UVrxAMKmjUxrHRXzg==}
+    expiration: PT2H
+    issuer: atenciones-medicas-api
+  seed:
+    enabled: true
+  cors:
+    allowed-origins: http://localhost:4200,http://localhost:3000
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+    tags-sorter: alpha
+  packages-to-scan: pe.edu.unsch.is388.atenciones.web
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+
+logging:
+  level:
+    root: INFO
+    pe.edu.unsch.is388.atenciones: INFO

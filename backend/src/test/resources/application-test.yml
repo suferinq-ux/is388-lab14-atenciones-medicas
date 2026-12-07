@@ -1,0 +1,25 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:atenciones_test;MODE=MySQL;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+  h2:
+    console:
+      enabled: false
+
+app:
+  seed:
+    enabled: true
+  jwt:
+    secret: dGVzdC1zZWNyZXQta2V5LWlzMzg4LWF0ZW5jaW9uZXMtbWVkaWNhcy0yMDI2LXVuc2NoLWp3dC1oczI1Ni1maXJtYWRv
+    expiration: PT1H
+
+logging:
+  level:
+    root: WARN
+    pe.edu.unsch.is388.atenciones: INFO
